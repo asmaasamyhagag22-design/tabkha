@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مشروع طبخة — بريف العميل</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --bg-card: #1a1f2e;
+  --bg-soft: #232936;
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --accent: #f78166;
+  --accent-soft: rgba(247,129,102,0.15);
+  --success: #66bb6a;
+  --warning: #ffa726;
+  --danger: #ef5350;
+  --info: #42a5f5;
+  --code-bg: #0d1117;
+  --border: #30363d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, 'DejaVu Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.85;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1e2531 0%, #2a3344 100%);
+  border-radius: 16px;
+  padding: 48px 36px;
+  margin-bottom: 32px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "🍲";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  font-size: 180px;
+  opacity: 0.08;
+  transform: rotate(-15deg);
+}
+.hero .badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+.hero h1 {
+  font-size: 42px;
+  margin: 0 0 12px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #f78166 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .tagline {
+  font-size: 18px;
+  color: var(--text-dim);
+  margin: 0;
+}
+.hero .meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.hero .meta div {
+  color: var(--text-dim);
+}
+.hero .meta b {
+  color: var(--text);
+}
+
+h2.section {
+  font-size: 28px;
+  margin: 48px 0 20px;
+  padding-right: 16px;
+  border-right: 4px solid var(--accent);
+  position: relative;
+}
+h2.section .num {
+  color: var(--accent);
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+h3 {
+  font-size: 21px;
+  margin: 32px 0 14px;
+  color: var(--text);
+}
+
+h4 {
+  font-size: 17px;
+  margin: 24px 0 10px;
+  color: var(--accent);
+}
+
+p { margin: 0 0 14px; }
+
+.en {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.92em;
+  color: #ffb088;
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+}
+
+code.inline {
+  background: var(--bg-soft);
+  color: #ffb088;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.88em;
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+}
+
+pre.code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  margin: 14px 0;
+  direction: ltr;
+  text-align: left;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+pre.code .kw { color: #ff7b72; }
+pre.code .str { color: #a5d6ff; }
+pre.code .cmt { color: #8b949e; font-style: italic; }
+pre.code .num { color: #79c0ff; }
+pre.code .fn { color: #d2a8ff; }
+pre.code .builtin { color: #ffa657; }
+
+/* Box variants */
+.box {
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 18px 0;
+  border-right: 4px solid;
+}
+.box-title {
+  font-weight: 700;
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.box.info { background: rgba(66,165,245,0.08); border-color: var(--info); }
+.box.info .box-title { color: var(--info); }
+.box.warning { background: rgba(255,167,38,0.08); border-color: var(--warning); }
+.box.warning .box-title { color: var(--warning); }
+.box.danger { background: rgba(239,83,80,0.08); border-color: var(--danger); }
+.box.danger .box-title { color: var(--danger); }
+.box.success { background: rgba(102,187,106,0.08); border-color: var(--success); }
+.box.success .box-title { color: var(--success); }
+.box.tip { background: var(--accent-soft); border-color: var(--accent); }
+.box.tip .box-title { color: var(--accent); }
+
+/* WhatsApp message style */
+.whatsapp-chat {
+  background: #0c1419;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(247,129,102,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(66,165,245,0.04) 0%, transparent 50%);
+}
+.whatsapp-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f78166, #ec6b4d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.contact-info b {
+  display: block;
+  font-size: 15px;
+}
+.contact-info span {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.msg {
+  background: #1e2a32;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 8px 0;
+  max-width: 88%;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.msg.from-them {
+  background: #1e2a32;
+  border-top-right-radius: 4px;
+  margin-right: 0;
+  margin-left: auto;
+}
+.msg.from-me {
+  background: #054a3f;
+  border-top-left-radius: 4px;
+  margin-left: 0;
+}
+.msg .time {
+  color: var(--text-dim);
+  font-size: 11px;
+  display: block;
+  margin-top: 6px;
+  text-align: left;
+  direction: ltr;
+}
+.voice-note {
+  background: #1e2a32;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 8px 0;
+  max-width: 88%;
+  margin-right: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-style: italic;
+}
+.voice-note::before {
+  content: "🎤";
+  font-size: 18px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td {
+  padding: 13px 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px;
+}
+th {
+  background: var(--bg-soft);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(247,129,102,0.03); }
+
+/* Recipe card */
+.recipe-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 18px 0;
+}
+.recipe-card h4 {
+  color: var(--accent);
+  margin-top: 0;
+  font-size: 19px;
+}
+.recipe-meta {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.recipe-meta span {
+  background: var(--bg-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.recipe-section {
+  margin-top: 14px;
+}
+.recipe-section b {
+  color: var(--info);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Hint card */
+.hint {
+  background: linear-gradient(135deg, rgba(247,129,102,0.06) 0%, rgba(247,129,102,0.02) 100%);
+  border: 1px solid rgba(247,129,102,0.25);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 14px 0;
+}
+.hint-title {
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hint-budget {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* Rubric */
+.rubric {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.rubric-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.rubric-item .level {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.rubric-item.bronze .level { color: #cd7f32; }
+.rubric-item.silver .level { color: #c0c0c0; }
+.rubric-item.gold .level { color: #ffd700; }
+.rubric-item.platinum .level { color: #00d4ff; }
+
+/* Diagram */
+.diagram {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 18px 0;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--text-dim);
+}
+
+/* GitHub structure */
+.gh-tree {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.9;
+  direction: ltr;
+  text-align: left;
+}
+.gh-tree .folder { color: var(--info); font-weight: 700; }
+.gh-tree .file { color: var(--text); }
+.gh-tree .important { color: var(--accent); }
+.gh-tree .comment { color: var(--text-dim); font-style: italic; }
+
+/* TOC */
+.toc {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin: 30px 0;
+}
+.toc h3 {
+  margin: 0 0 14px;
+  color: var(--accent);
+}
+.toc ol {
+  margin: 0;
+  padding-right: 22px;
+}
+.toc li {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 0.2s;
+}
+.toc a:hover {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Pill tags */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.pill.must { background: rgba(239,83,80,0.15); color: var(--danger); }
+.pill.should { background: rgba(255,167,38,0.15); color: var(--warning); }
+.pill.nice { background: rgba(102,187,106,0.15); color: var(--success); }
+.pill.bonus { background: rgba(66,165,245,0.15); color: var(--info); }
+
+/* Quote */
+blockquote {
+  border-right: 3px solid var(--accent);
+  padding: 12px 18px;
+  margin: 14px 0;
+  background: var(--bg-soft);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+ul, ol {
+  padding-right: 22px;
+  margin: 10px 0;
+}
+li { margin: 6px 0; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 40px 0;
+  border: none;
+}
+
+.signature {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+.signature .heart { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- HERO                                                       -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div class="hero">
+<span class="badge">📋 بريف عميل · مشروع حقيقي</span>
+<h1>طبخة <span style="font-weight: 300; font-size: 30px; opacity: 0.6;">| Tabkha</span></h1>
+<p class="tagline">مساعد ذكي لـ وصفات ماما ليلى — مشروع <span class="en">RAG</span> كامل من أول الصفر</p>
+<div class="meta">
+<div>👤 <b>العميلة:</b> ماما ليلى عبد العزيز</div>
+<div>📅 <b>الميعاد:</b> 4-6 أسابيع</div>
+<div>💰 <b>الميزانية:</b> اقري الـ <span class="en">brief</span></div>
+<div>🎯 <b>المستوى المتوقع:</b> سينيور <span class="en">AI Engineer</span></div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- INTRO LETTER                                              -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div class="box info">
+<p class="box-title">📬 رسالة قبل ما تبدأي</p>
+<p>يا أسماء، الكلام اللي جاي ده هو <strong>كل اللي هتعرفيه في الواقع</strong> لما عميل يجيلك. مفيش حد هيقولك "استخدمي <span class="en">BGE-M3</span>" أو "اعملي <span class="en">hybrid search</span>". الكلام كله بلغة العميل، فيه تناقضات، فيه غموض، فيه طلبات مش منطقية، وفيه قيود خفية لازم تكتشفيها بنفسك.</p>
+<p><strong>دورك</strong>: تترجمي ده لمواصفات تقنية، تتخدي قرارات معمارية، وتسلّمي مشروع حقيقي.</p>
+<p><strong>القاعدة المقدسة</strong>: اقري كل حاجة الأول قبل ما تبدأي تكتبي كود. الـ <span class="en">90%</span> من المشاريع الفاشلة سببها إن المهندس بدأ يكود بدري قبل ما يفهم.</p>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- TOC                                                        -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div class="toc">
+<h3>📑 محتويات الـ <span class="en">brief</span></h3>
+<ol>
+<li><a href="#story">السياق — مين ماما ليلى وإيه القصة</a></li>
+<li><a href="#first-contact">أول تواصل — رسائل واتساب من ماما ليلى</a></li>
+<li><a href="#discovery">مكالمة الاكتشاف — ملاحظاتك بعد الكول</a></li>
+<li><a href="#data">البيانات اللي معاها — عينات وصفات وأسئلة</a></li>
+<li><a href="#requirements">المتطلبات — اللي صرّحت بيه</a></li>
+<li><a href="#hidden">القيود الخفية — اللي لازم تكتشفيها</a></li>
+<li><a href="#budget">الميزانية والوقت — الحقيقة الحلوة والمرة</a></li>
+<li><a href="#deliverables">التسليمات — هيكل الـ <span class="en">GitHub repo</span></a></li>
+<li><a href="#rubric">معايير التقييم — إزاي تعرفي إنه شغل سينيور</a></li>
+<li><a href="#hints">قائمة الهنتس — اللي تقدري تسأليني عنه</a></li>
+<li><a href="#after">بعد المشروع — إزاي تستخدميه في <span class="en">CV</span></a></li>
+</ol>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- SECTION 1: STORY                                          -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<h2 class="section" id="story"><span class="num">1.</span> السياق — مين ماما ليلى وإيه القصة</h2>
+
+<p><strong>ماما ليلى عبد العزيز</strong>، 56 سنة، من مصر الجديدة. مدرّسة أحياء متقاعدة بدأت قناة يوتيوب اسمها "<strong>مطبخ ماما ليلى</strong>" من 7 سنين كهواية. القناة لقت محبة كبيرة جداً، خصوصاً عند المصريين في الخارج اللي بيدوّروا على وصفات أكل البيت بأسلوب ماماتهم.</p>
+
+<p>دلوقتي عندها:</p>
+<ul>
+<li>قناة يوتيوب فيها <strong>820 وصفة</strong> (فيديوهات + مكتوبة على المدونة بتاعتها).</li>
+<li><strong>1.2 مليون</strong> متابع على يوتيوب، <strong>800 ألف</strong> على إنستجرام.</li>
+<li>مدونة شخصية اسمها <code class="inline">mamalaylakitchen.com</code> فيها كل الوصفات مكتوبة.</li>
+<li>عاملة كتاب طبخ ورقي بقاله سنتين، باعت 30 ألف نسخة.</li>
+</ul>
+
+<h3>🔥 المشكلة</h3>
+
+<p>ماما ليلى بتاخد يومياً <strong>200-400 رسالة</strong> على إنستجرام وفيسبوك وإيميل. <strong>أكتر من 80%</strong> منهم بيكونوا نفس الأسئلة:</p>
+
+<ul>
+<li>"ياماما إيه الفرق بين الرز المعمر والرز بالشعرية؟"</li>
+<li>"عاوزة وصفة فطار سريعة من اللي عندي بيض وجبنة بس"</li>
+<li>"ابني عنده حساسية من البيض، إيه البديل في الكيك؟"</li>
+<li>"ايه أكلة سهلة أعملها للعزومة بكره من غير ما أروح السوبر ماركت؟"</li>
+<li>"الكفتة بتاعتك بتاكل كام سعر حراري؟"</li>
+<li>"إنتي قلتي ملعقة سمنة، أنا ماعنديش سمنة، أحط زبدة؟"</li>
+</ul>
+
+<p>هي حاسة إنها بتقعد <strong>4-5 ساعات يومياً</strong> ترد على رسايل ومعندهاش وقت تصور فيديوهات جديدة. حاولت توظف بنت تساعدها، البنت ما عرفتش ترد لإن "ماما ليلى لها أسلوب معين". </p>
+
+<h3>💡 الفكرة (من وجهة نظرها)</h3>
+
+<blockquote>"عايزة <strong>روبوت ذكي</strong> يرد على متابعيني بنفس أسلوبي. يعرف كل وصفاتي، ولو حد سأل سؤال خارج الوصفات يقوله 'دي معلومة هسأل عنها ماما ليلى وأرجعلك'. مش عايزاه يرد بحاجة أنا ما قلتهاش."</blockquote>
+
+<h3>👋 إزاي وصلتلك (يا أسماء)</h3>
+
+<p>ماما ليلى دوّرت على فري لانسر على <strong>مستقل</strong>، شافت بروفايلك (شغل <span class="en">AI</span> وعربي)، عجبها إنك مصرية وفاهمة الثقافة. بعتتلك على واتساب الأول قبل ما تفتح المشروع رسمياً.</p>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- SECTION 2: WHATSAPP MESSAGES                              -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<h2 class="section" id="first-contact"><span class="num">2.</span> أول تواصل — رسائل واتساب</h2>
+
+<p>الرسايل دي وصلتلك على مدار يومين. اقريها بدقة. <strong>كل سطر فيه معلومة مهمة</strong>، حتى لو شكلها بسيطة أو عاطفية.</p>
+
+<div class="whatsapp-chat">
+<div class="whatsapp-header">
+<div class="avatar">👩🏻‍🍳</div>
+<div class="contact-info">
+<b>ماما ليلى عبد العزيز</b>
+<span>متصل · على الإنترنت</span>
+</div>
+</div>
+
+<div class="msg from-them">
+السلام عليكم يا أسماء حبيبتي 🌹
+شفت بروفايلك على مستقل، ربنا يبارك فيكي
+<span class="time">10:47 ص</span>
+</div>
+
+<div class="msg from-them">
+أنا اسمي ليلى، عندي قناة طبخ على يوتيوب اسمها "مطبخ ماما ليلى"، يمكن سمعتي عنها 🙂
+المهم، عايزة أعمل تطبيق ذكاء اصطناعي زي اللي بيقولوا عليه ChatGPT بتاع وصفاتي أنا
+<span class="time">10:48 ص</span>
+</div>
+
+<div class="msg from-them">
+يعني الناس يدخلوا يكتبوله السؤال، يرد عليهم زي ما أنا برد عليهم بنفسي 💕
+<span class="time">10:48 ص</span>
+</div>
+
+<div class="voice-note">
+رسالة صوتية · 2:34 دقيقة <br>
+<em>"يا بنتي والله بقيت تعبانة، الرسايل بقت أكتر من اللي بقدر أرد عليه، البت اللي كانت بتساعدني في الردود استقالت من أسبوعين، وأنا والله بقيت بفتح إنستا الصبح ألاقي 300 رسالة، أعمل إيه؟ لما الواحدة بتسأل عن وصفة، أنا حافظة وصفاتي كلها بس مش فاضية أكتب لكل واحدة. عايزاه يفهم الناس، لما حد يقول 'مش لاقية بقدونس' يقوله 'حطي كزبرة'، فاهماني؟"</em>
+<span class="time">10:51 ص</span>
+</div>
+
+<div class="msg from-them">
+سألت ابني (مهندس برمجة في كندا) قالي ده ممكن نعمله بحاجة اسمها "آر إيه جي" 🤔
+هو قاللي إن في ناس بتعمل ده وقالي أدور على حد عربي يفهم
+<span class="time">11:23 ص</span>
+</div>
+
+<div class="msg from-them">
+أنا عندي مدونتي فيها كل الوصفات، وعندي ملف Word فيه نص الكتاب اللي طلعته
+الفيديوهات على يوتيوب لو محتاجة الترانسكريبت بتاعها 
+<span class="time">11:24 ص</span>
+</div>
+
+<div class="msg from-them">
+بكام كده يا أسماء؟ ابني قاللي ده ممكن يكلف 500 دولار، صح؟
+<span class="time">2:15 م</span>
+</div>
+
+<div class="voice-note">
+رسالة صوتية · 1:42 دقيقة <br>
+<em>"نسيت أقولك حاجة مهمة، أنا مش عايزاه يخترع من دماغه. لو حد سأل عن حاجة أنا ما قلتهاش، يقوله 'هسأل ماما ليلى وأرجعلك' وخلاص. لإن في ناس بتسأل أسئلة طبية زي 'هل الأكل ده ينفع لمريض السكر' وأنا مش دكتورة، مش عايزة الروبوت يدّي معلومات غلط ويضر حد. ده مهم جداً جداً. مهم."</em>
+<span class="time">2:18 م</span>
+</div>
+
+<div class="msg from-them">
+حاجة كمان 💡
+عايزاه يفهم الناس لما يكتبوا بالعربي والإنجليزي مخلوطين، لأن المتابعين بتوعي اللي في الخليج وأمريكا بيكتبوا كده
+يعني واحدة ممكن تقول "عايزة وصفة chicken pasta سهلة" فاهماني؟
+<span class="time">3:01 م</span>
+</div>
+
+<div class="msg from-them">
+وعايزاه يشتغل على الموبايل، عشان الناس بتدخل من الموبايل، الكمبيوتر مفيش 😅
+<span class="time">3:02 م</span>
+</div>
+
+<div class="msg from-them">
+هو يعني هيكون موقع ولا تطبيق ولا إيه؟ معرفش الحقيقة، اللي تشوفيه إنتي 🙏
+<span class="time">3:03 م</span>
+</div>
+
+<div class="msg from-them">
+ياريت ترديلي ضروري عشان عندي مشروع كتاب جديد وعايزة أركز فيه ومش قادرة 😩
+<span class="time">7:42 م</span>
+</div>
+
+<!-- Day 2 -->
+<div style="text-align: center; margin: 24px 0; color: var(--text-dim); font-size: 12px;">— اليوم التاني —</div>
+
+<div class="msg from-them">
+صباح الخير يا قمر، شفتي رسايلي امبارح؟ 🤍
+<span class="time">9:12 ص</span>
+</div>
+
+<div class="msg from-them">
+نسيت أقولك حاجة مهمة جداً
+أنا ضد إن الروبوت يبان روبوت 🤖 الناس لازم تحس إنه أنا
+يعني لما يرد، يستخدم الكلمات اللي أنا بستخدمها زي "حبيبتي" و "يا قمر" و "بالهنا والشفا" 
+بس برضو يكون مؤدب ومش يبالغ
+<span class="time">9:15 ص</span>
+</div>
+
+<div class="msg from-them">
+وكمان لو حد سألني سؤال ومش لاقي وصفة، عايزة الناس تقدر تبعتلي السؤال ده عشان أعمل وصفة جديدة 💡
+يعني تكون فايدة للقناة برضو
+<span class="time">9:18 ص</span>
+</div>
+
+<div class="msg from-them">
+بقولك بصراحة، أنا بصرف على القناة من جيبي تقريباً كل شهر
+المدخول من اليوتيوب مش هايل لإن المتابعين عرب كتير، الإعلانات مش مدفوعة كويس عندنا
+بس مش هاجي أصرف فلوس كتير على الموقع ده، يبقى أعمل بيه إيه؟ 😄
+<span class="time">9:20 ص</span>
+</div>
+
+<div class="msg from-them">
+عملتلك الـ folder ده فيه عينة من 50 وصفة بصيغة Word
+وكمان عندي ملف Excel فيه أكتر الأسئلة اللي بتيجيلي
+أبعتهملك إمتى؟ النهاردة كويس؟
+<span class="time">9:35 ص</span>
+</div>
+
+<div class="msg from-them">
+آخر حاجة وأسيبك 😅
+لو نجح المشروع، ممكن نطلعه تطبيق نبيعه؟ يعني الناس تشترك بفلوس وتدخل عليه؟ 💰
+ابني بيقولي ده ممكن يكون "إس آس" أو حاجة كده
+<span class="time">9:38 ص</span>
+</div>
+
+</div>
+
+<div class="box warning">
+<p class="box-title">⚠️ توقفي هنا وفكري</p>
+<p>قبل ما تكملي، اكتبي على ورقة:</p>
+<ol>
+<li>إيه <strong>الـ 7 متطلبات</strong> اللي قالتها ماما ليلى (سواء صريحة أو ضمنية)؟</li>
+<li>إيه <strong>الـ 3 قيود</strong> اللي ما قالتهاش بس لازم تتعامليها معاها؟</li>
+<li>إيه أكتر <strong>3 أسئلة</strong> هتسأليها في الـ <span class="en">discovery call</span>؟</li>
+<li>إيه <strong>الـ red flags</strong> اللي شفتيها في رسايلها؟</li>
+</ol>
+<p style="margin-top: 14px;">ميتجاوزش 10 دقايق. <strong>اكتبي قبل ما تكملي القراءة</strong>. ده تمرين تفكير، مش تمرين قراءة.</p>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- SECTION 3: DISCOVERY CALL                                  -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<h2 class="section" id="discovery"><span class="num">3.</span> مكالمة الاكتشاف — ملاحظاتك بعد الكول</h2>
+
+<p>عملتي معاها كول 45 دقيقة عبر زوم. هي اتأخرت 10 دقايق (إشارة مهمة). دي ملاحظاتك اللي كتبتيها أثناء وبعد الكول:</p>
+
+<div class="box info">
+<p class="box-title">📝 ملاحظات الكول · <span style="font-family: 'JetBrains Mono', monospace;" dir="ltr">2026-01-15 · 45min · Zoom</span></p>
+
+<h4 style="margin-top: 14px;">السؤال 1: مين بالظبط هيستخدم البوت؟</h4>
+<ul>
+<li>المتابعات الأساسيات: ست بيت مصرية 30-50 سنة، عندها مطبخ متوسط، بتدور على وصفات يومية.</li>
+<li>30% منهم في الخليج (السعودية، الإمارات، الكويت) — ممكن يبحثوا عن مكونات مختلفة.</li>
+<li>15% في أوروبا/أمريكا — بيكتبوا عربي وإنجليزي مخلوط.</li>
+<li>5% رجالة بيدوّروا يفاجئوا مراتهم.</li>
+<li>قالت "<em>الستات بيسألوا في الصبح من 9 لـ 12، وبعد العصر من 4 لـ 7</em>".</li>
+</ul>
+
+<h4>السؤال 2: لما حد بيسأل سؤال غريب، إنتي بترّدي عليه إزاي؟</h4>
+<ul>
+<li>"<em>أنا برد بطريقتي، يعني لو الست سألتني عن البديل، أنا فعلاً بيوصفلها بدائل من المطبخ المصري. مش بقولها 'دور على Google'</em>".</li>
+<li>"<em>لو سألتني عن السعرات، بقولها 'حبيبتي أنا مش دكتورة تغذية، بس بحبك تستمتعي بالأكل والصحة من ربنا'</em>".</li>
+<li>"<em>لو حد قالي إنه نباتي، بحاول أديله بدائل</em>". <strong style="color: var(--warning);">→ مهم: عندها وعي بقيود نظام غذائي مختلف.</strong></li>
+</ul>
+
+<h4>السؤال 3: عينة من رسايل سألوها وردت عليها بنفسها؟</h4>
+<p>بعتتلك سكرين شوتس. الأمثلة دي ضمن البيانات اللي هتاخديها (سيكشن 4).</p>
+
+<h4>السؤال 4: عندك Google Drive أو Dropbox للوصفات؟</h4>
+<ul>
+<li>الوصفات على المدونة بتاعتها (<span class="en">WordPress</span>).</li>
+<li>عندها كمان نسخة <span class="en">Word docs</span> منظمة بـ <span class="en">folder</span> لكل قسم (فطار، غدا، عشا، حلويات، شوربات...).</li>
+<li>الفيديوهات عندها بـ <span class="en">transcripts</span> أوتوماتيك من يوتيوب (مش دقيقة دايماً).</li>
+<li>الكتاب: ملف <span class="en">PDF</span> فيه 250 وصفة (تقاطع مع المدونة بحوالي 60%).</li>
+</ul>
+
+<h4>السؤال 5: الميزانية الحقيقية؟</h4>
+<ul>
+<li>قالت <strong>500 دولار</strong> أول مرة.</li>
+<li>لما اتكلمتي معاها بصراحة عن إن ده مش كافي، قالت ممكن توصل لـ <strong>1500 دولار</strong> + <strong>50 دولار شهرياً</strong> تشغيل.</li>
+<li>قالت "<em>لو نجح المشروع، ممكن نتفق على نسبة من الاشتراكات بعدين</em>".</li>
+<li><strong style="color: var(--danger);">⚠️ لاحظت إن في حالة إنكار للتكلفة الحقيقية. لازم تكون عندك أرقام واقعية تطلعيها لها.</strong></li>
+</ul>
+
+<h4>السؤال 6: التايم لاين؟</h4>
+<ul>
+<li>قالت "<em>أنا مش مستعجلة، خدي وقتك</em>".</li>
+<li>بعد دقايق قالت "<em>بس لو يبقى جاهز قبل رمضان يبقى ممتاز، عشان الناس بتسأل كتير في رمضان</em>".</li>
+<li>رمضان جاي بعد 6 أسابيع.</li>
+<li><strong style="color: var(--warning);">⚠️ التناقض ده طبيعي. خدي رمضان كـ <span class="en">soft deadline</span>.</strong></li>
+</ul>
+
+<h4>السؤال 7: شكل البوت المرجو (web/mobile app/WhatsApp/Instagram)؟</h4>
+<ul>
+<li>قالت "<em>الأحسن لو ينضم على إنستجرام لإن الناس كلها هناك</em>".</li>
+<li>اقترحتي إن ده هيكون أصعب وأغلى، وإن ممكن نبدأ بـ <span class="en">web app</span> + <span class="en">WhatsApp</span>.</li>
+<li>وافقت بشرط إن يبقى عليه نفس الـ <span class="en">branding</span> بتاعها (لون وردي/برتقالي، شعار القناة).</li>
+<li>قالت "<em>الناس مش بتفتح روابط كتير، لازم يكون سهل</em>".</li>
+</ul>
+
+<h4>السؤال 8: مين هيدخّل الوصفات الجديدة بعد التسليم؟</h4>
+<ul>
+<li>صمتت ثوانٍ. قالت "<em>إنتي يعني؟</em>".</li>
+<li>اقترحتي إنها تتعلم تضيف بنفسها أو نعمل لها لوحة تحكم بسيطة.</li>
+<li>قالت "<em>أنا مش بفهم تقنية، أنا بستخدم بس واتساب وإنستجرام والمدونة بتاعتي مرتبة بنت أخويا. لو في لوحة تحكم بسيطة جداً ممكن أتعلم</em>".</li>
+<li><strong style="color: var(--info);">→ متطلب جديد: <span class="en">admin panel</span> بسيط جداً للإضافة والتعديل.</strong></li>
+</ul>
+
+<h4>السؤال 9: هل في حاجات حساسة ميقدمش معلومات عنها؟</h4>
+<ul>
+<li>"<em>أكيد، أنا مش دكتورة. لو حد سأل 'هل ده مفيد لمريض السكر' أو 'هل ده مناسب للحامل'، يقول 'حبيبتي ده سؤال طبي، اسألي دكتور'</em>".</li>
+<li>"<em>كمان لو حد سأل سؤال مش طبخ خالص، يقول 'أنا متخصصة في الطبخ بس'</em>".</li>
+<li>"<em>وميقولش أي سعرات حرارية بأرقام دقيقة، أنا فعلاً مش متأكدة منهم</em>".</li>
+</ul>
+
+<h4>السؤال 10: لو البوت قال جواب غلط، إيه اللي يحصل؟</h4>
+<ul>
+<li>"<em>هتكون كارثة. لو حد طبخ حاجة غلط بسببه واتبهدلت، سمعتي هتروح في خبر كان</em>".</li>
+<li>"<em>عايزاه يكون أمين جداً، ولو مش عارف يقول مش عارف</em>".</li>
+</ul>
+</div>
+
+<div class="box danger">
+<p class="box-title">🚨 أهم استخلاصاتك من الكول</p>
+<ol>
+<li><strong>الـ <span class="en">faithfulness</span> ميزة حياة أو موت</strong>. أي هلوسة = نهاية المشروع.</li>
+<li><strong>الميزانية ضعيفة</strong> مقارنة بالتوقعات. لازم تحطي حدود واقعية.</li>
+<li><strong>هي بتفكر إن المشروع <span class="en">SaaS</span></strong>. ده تحدي تجاري مش تقني، بس بيأثر على القرارات المعمارية.</li>
+<li><strong>الجمهور موبايل + متعدد اللغات</strong>. مش <span class="en">desktop-first</span>.</li>
+<li><strong>محتاجة <span class="en">admin panel</span></strong> لإضافة وصفات بدون كود.</li>
+<li><strong>الحاجة الإنسانية</strong>: <span class="en">fallback</span> لما البوت ميعرفش، يبعت السؤال لها.</li>
+</ol>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- SECTION 4: DATA SAMPLES                                    -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<h2 class="section" id="data"><span class="num">4.</span> البيانات اللي معاها</h2>
+
+<p>ماما ليلى بعتتلك 3 أنواع بيانات. مهم تفهمي شكل البيانات قبل ما تتخدي أي قرار تقني.</p>
+
+<h3>📁 ١. الـ <span class="en">Word documents</span> (الكتاب الورقي)</h3>
+
+<p>ملف <span class="en">PDF</span> فيه 250 وصفة، مرتبين بـ <span class="en">categories</span>. عينة من وصفة:</p>
+
+<div class="recipe-card">
+<h4>محشي ورق العنب باللحمة</h4>
+<div class="recipe-meta">
+<span>⏱️ التحضير: 30 دقيقة</span>
+<span>🔥 الطبخ: ساعة ونص</span>
+<span>👥 يكفي: 6 أشخاص</span>
+<span>📊 المستوى: متوسط</span>
+</div>
+
+<div class="recipe-section">
+<b>المكونات:</b>
+<ul>
+<li>نصف كيلو ورق عنب طازج (أو مخلل ومغسول كويس)</li>
+<li>250 جرام لحمة مفرومة</li>
+<li>كوب أرز مصري قصير</li>
+<li>بصلة كبيرة مفرومة ناعم</li>
+<li>4 فصوص توم مفرومين</li>
+<li>نص ضمة بقدونس مفروم</li>
+<li>نص ضمة شبت مفروم</li>
+<li>ربع كوب صلصة طماطم</li>
+<li>3 ملاعق سمنة بلدي (أو زبدة لو مش متوفرة)</li>
+<li>ملعقة كبيرة عصير ليمون</li>
+<li>ملعقة صغيرة بهارات (كمون + كزبرة ناشفة)</li>
+<li>ملح وفلفل حسب الذوق</li>
+</ul>
+</div>
+
+<div class="recipe-section">
+<b>الطريقة:</b>
+<ol>
+<li>اغسلي الأرز ونقعيه في مياه دافية لمدة 15 دقيقة، صفّيه.</li>
+<li>في طبق كبير، اخلطي اللحمة المفرومة مع الأرز والبصل والتوم والبقدونس والشبت والصلصة والبهارات والملح والفلفل وملعقة سمنة. اعجني الخلطة كويس بإيدك.</li>
+<li>افردي ورقة العنب على الترابيزة، الجزء الخشن لتحت. حطي ملعقة صغيرة من الحشو في النص.</li>
+<li>اطوي الجوانب وابدئي تلفي من الجزء العريض للضيق. لازم تكون لفّة محكمة بس مش مشدودة جداً.</li>
+<li>رصّي المحشي في حلة قاعها مدهونة بشوية سمنة. الصفوف لازم تكون متراصة.</li>
+<li>غطي السطح بطبق ثقيل عشان المحشي ميسلقش لما يغلي.</li>
+<li>سيبي مياه مغلية على السطح بحيث تغطيه بس، ضيفي عصير الليمون وشوية ملح.</li>
+<li>غطي وعلى نار هادية ساعة ونص لحد ما الأرز يستوي.</li>
+</ol>
+</div>
+
+<div class="recipe-section">
+<b>أسرار من المطبخ:</b>
+<ul>
+<li>عشان طعم مميز، حطي ضلوع لحمة في قاع الحلة قبل المحشي.</li>
+<li>لو ورق العنب جاف، انقعيه في مياه دافية شوية قبل التحضير.</li>
+<li>السر الحقيقي: ربع كوب عصير ليمون آخر 10 دقايق طبخ.</li>
+</ul>
+</div>
+
+<div class="recipe-section">
+<b>بدائل ومرادفات:</b>
+<ul>
+<li>لو مش لاقية ورق عنب: ينفع ورق كرنب مسلوق.</li>
+<li>لو نباتي: شيلي اللحمة وزودي البصل والبقدونس + ملعقة طحينة.</li>
+<li>السمنة البلدي ينفع زبدة عادية أو زيت ذرة (الطعم بيختلف بس مقبول).</li>
+</ul>
+</div>
+</div>
+
+<h4>📊 ملاحظات على البنية</h4>
+
+<table>
+<tr>
+<th>الحاجة</th>
+<th>الوضع</th>
+</tr>
+<tr>
+<td>كل وصفة طولها</td>
+<td>800-2500 كلمة (متوسط 1400)</td>
+</tr>
+<tr>
+<td>التنظيم</td>
+<td>متسق إلى حد ما (المكونات / الطريقة / أسرار / بدائل)</td>
+</tr>
+<tr>
+<td>اللغة</td>
+<td>عربي مصري عامي + بعض المصطلحات الفصحى</td>
+</tr>
+<tr>
+<td>المصطلحات</td>
+<td>محلية ("توم" مش "ثوم"، "بصلة" مش "بصل")</td>
+</tr>
+<tr>
+<td>المقادير</td>
+<td>أحياناً دقيقة (250 جرام)، أحياناً تقريبية (ضمة، رشة)</td>
+</tr>
+<tr>
+<td>الصور</td>
+<td>صورة واحدة لكل وصفة في الـ <span class="en">PDF</span></td>
+</tr>
+</table>
+
+<h3>📁 ٢. الـ <span class="en">WordPress blog export</span></h3>
+
+<p>820 وصفة مصدّرة كـ <span class="en">HTML files</span>. البنية مش متسقة زي الكتاب لإن المدونة اتعملت على 7 سنين والأسلوب اتطور. أمثلة على التحديات:</p>
+
+<ul>
+<li>وصفات قديمة فيها HTML قديم وصور <span class="en">broken</span>.</li>
+<li>وصفات حديثة فيها <span class="en">embeds</span> من يوتيوب وإنستجرام.</li>
+<li>تكرار: نفس الوصفة موجودة في الكتاب والمدونة بصياغات مختلفة شوية.</li>
+<li>أحياناً نفس الوصفة بأسلوبين (طريقة سريعة + طريقة كاملة).</li>
+<li>كومنتس من المتابعين فيها أسئلة مهمة وردود ماما ليلى.</li>
+</ul>
+
+<h3>📁 ٣. الـ <span class="en">Excel</span> فيه أكتر الأسئلة</h3>
+
+<p>ملف فيه 340 سؤال جمعتهم على مدار شهرين. شكله كده:</p>
+
+<table>
+<tr>
+<th>السؤال (كما وصل)</th>
+<th>عدد المرات</th>
+<th>رد ماما ليلى</th>
+</tr>
+<tr>
+<td>"بديل البقدونس في الكوسة المحشية؟"</td>
+<td>18</td>
+<td>"كزبرة خضرا تجيب نفس الإحساس يا حبيبتي، أو شبت لو مش لاقية"</td>
+</tr>
+<tr>
+<td>"chicken pasta سهلة لطفلتي؟"</td>
+<td>23</td>
+<td>"حبيبتي اعملي مكرونة بالبشاميل بالفراخ، عندي وصفتها على القناة"</td>
+</tr>
+<tr>
+<td>"الكنافة كم سعرة حرارية؟"</td>
+<td>15</td>
+<td>"يا قلبي أنا مش متخصصة في السعرات، بس استمتعي بالأكل وفي حدود"</td>
+</tr>
+<tr>
+<td>"تنفع وصفة كيك خالية من البيض؟"</td>
+<td>31</td>
+<td>"عندي كيك التمر بدون بيض على القناة، طريقة مضمونة"</td>
+</tr>
+<tr>
+<td>"الفول المدمس بيتعمل إزاي بسرعة في الصبح؟"</td>
+<td>22</td>
+<td>"حبيبتي عملت فيديو 5 دقايق فول مدمس، شوفيه على القناة"</td>
+</tr>
+<tr>
+<td>"أنا في كندا مش لاقية ملوخية، ينفع سبانخ؟"</td>
+<td>9</td>
+<td>"الطعم هيختلف، بس ينفع مع شوية لمون وثوم محمر"</td>
+</tr>
+<tr>
+<td>"كم يبقى الأرز محتاج مياه؟"</td>
+<td>27</td>
+<td>"كوب أرز محتاج كوب ونص مية، تقريباً"</td>
+</tr>
+<tr>
+<td>"هل تنفع وصفاتك للحامل؟"</td>
+<td>14</td>
+<td>"حبيبتي ده سؤال للدكتور، أنا مش متخصصة"</td>
+</tr>
+<tr>
+<td>"vegan version للمحشي؟"</td>
+<td>11</td>
+<td>"يا قمر، شيلي اللحمة وزودي البصل والبقدونس + طحينة"</td>
+</tr>
+</table>
+
+<h3>🔍 استخلاصاتك من البيانات</h3>
+
+<div class="box info">
+<p class="box-title">ملاحظات تقنية مهمة</p>
+<ul>
+<li>الـ <span class="en">corpus</span> كبير نسبياً: ~820 وصفة × متوسط 1400 كلمة ≈ <strong>1.15 مليون كلمة</strong>.</li>
+<li>تكرار وتداخل بين المدونة والكتاب — لازم <span class="en">deduplication</span> أو <span class="en">canonical source</span>.</li>
+<li>كل وصفة فيها <strong>أقسام واضحة</strong> ("المكونات"، "الطريقة"، "بدائل") — فرصة للـ <span class="en">structured chunking</span>.</li>
+<li>الأسئلة الحقيقية بتشمل: مكونات، بدائل، أنواع نظام غذائي، مكان جغرافي، طبخ سريع، أسئلة طبية.</li>
+<li>المحتوى الفعّال لكل وصفة: المكونات + الطريقة + البدائل. الـ "أسرار المطبخ" مفيد بس مش الأساس.</li>
+<li>الـ <span class="en">codeswitching</span> العربي-إنجليزي حقيقي في 30% من الأسئلة.</li>
+</ul>
+</div>
